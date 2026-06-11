@@ -1,5 +1,10 @@
 import java.util.Scanner;
 
+/*
+ * Programa que solicita al usuario ingresar un número entero y determine si es par o impar.
+ * El programa se repetirá hasta que el usuario ingrese el número cero '0' para salir.
+ */
+
 public class ParImpar {
     public static void main(String[] args) {
 

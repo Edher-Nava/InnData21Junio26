@@ -1,4 +1,8 @@
 import java.util.Scanner;
+/*
+ * Programa que solicita al usuario ingresar los coeficientes de una ecuación cuadrática (a, b, c)
+ * y luego calcule e imprima las soluciones de la ecuación utilizando la fórmula cuadrática.
+ */
 
 public class EcuacionCuadratica {
     public static void main(String[] args) {

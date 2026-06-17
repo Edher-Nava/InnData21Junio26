@@ -26,7 +26,7 @@ public class ListSumaPromVarMaxMin {
             numeros = sc.nextInt();
             listaNumeros.add(numeros);
             sumatoria += numeros; // Sumatoria
-            promedio = sumatoria/cantidadNumeros;// Promedio
+            promedio = (double) sumatoria/cantidadNumeros;// Promedio
         }
 
         // Impresión de la lista, la sumatoria y el promedio

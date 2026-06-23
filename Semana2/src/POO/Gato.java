@@ -1,23 +1,24 @@
 package POO;
 
-public class Gato {
+public class Gato extends Animal{
 
     // Atributos
     private String color;
     private String genero;
     private String raza;
-    private Integer edad;
 
     // Método constructor, para inicializar los atributos de la clase
-    public Gato(String color, String genero, String raza, Integer edad) {
+    public Gato(String nombre, String color, String genero, String raza, Integer edad) {
+        super(nombre, edad);
         this.color = color;
         this.genero = genero;
         this.raza = raza;
-        this.edad = edad;
     }
 
     // Métodos
-    public void maullar() {
+    // Método sobre escrito
+    @Override
+    public void emitirSonido() {
         System.out.println("¡¡¡Miau!!!");
     }
 
@@ -53,13 +54,5 @@ public class Gato {
 
     public void setRaza(String raza) {
         this.raza = raza;
-    }
-
-    public Integer getEdad() {
-        return this.edad;
-    }
-
-    public void setEdad(Integer edad) {
-        this.edad = edad;
     }
 }

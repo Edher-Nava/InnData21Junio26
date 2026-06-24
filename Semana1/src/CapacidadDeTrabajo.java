@@ -1,6 +1,6 @@
 import java.util.Scanner;
 
-public class capacidadDeTrabajo {
+public class CapacidadDeTrabajo {
     public static void main(String[] args) {
 
         Scanner sc = new Scanner(System.in);

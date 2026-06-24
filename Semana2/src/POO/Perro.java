@@ -22,9 +22,15 @@ public class Perro extends Animal {
         System.out.println("Wau, wau!!!");
     }
 
-    public void morder () {
-        System.out.println("Fuiste mordido.");
+    @Override
+    public void correr() { System.out.println("Estoy correteando!!!"); }
+
+    @Override
+    public void comer() {
+        System.out.println("El perro está comiendo");
     }
+
+    public void morder () { System.out.println("Fuiste mordido."); }
 
     // Getters & Setters
     public String getColor() {

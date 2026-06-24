@@ -22,6 +22,9 @@ public class Gato extends Animal{
         System.out.println("¡¡¡Miau!!!");
     }
 
+    @Override
+    public void correr() { System.out.println("Estoy escapando!!!"); }
+
     public void trepar() {
         System.out.println("Estoy trepando");
     }

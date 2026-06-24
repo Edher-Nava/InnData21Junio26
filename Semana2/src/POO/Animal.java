@@ -1,6 +1,6 @@
 package POO;
-
-public class Animal {
+/* La clase puede ser normal o abstracta solo para ejemplo de los ejercicios en clase*/
+public abstract class Animal {
 
     // Atributos protected
     protected String nombre;
@@ -13,9 +13,13 @@ public class Animal {
     }
 
     // Métodos
-    public void emitirSonido() {
-        System.out.println("Estoy emitiendo un sonido");
-    }
+    //public void emitirSonido() { System.out.println("Estoy emitiendo un sonido"); }
+
+    public void correr() { System.out.println("Estoy corriendo!!!"); }
+
+    // Métodos abstractos
+    public abstract void emitirSonido();
+    public abstract void comer();
 
     // Getter & Setter
     public String getNombre() {

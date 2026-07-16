@@ -1,0 +1,53 @@
+-- Creación de la base de datos - biblioteca
+create database if not exists biblioteca;
+
+-- Uso de la base de datos biblioteca
+use biblioteca;
+
+-- Creación de tablas autor, libro, miembro, prestamo - DDL
+create table autor(id_autor int primary key auto_increment, nombre varchar(50), nacionalidad varchar(50));
+
+create table libro(id_libro int primary key auto_increment, titulo varchar(150) not null, id_autor int,
+anio_publicacion int, genero varchar(50), disponible boolean not null default true,
+foreign key (id_autor) references autor(id_autor));
+
+create table miembro(id_miembro int primary key auto_increment, nombre varchar(100), correo varchar(100), telefono varchar(20));
+
+create table prestamo(id_prestamo int primary key auto_increment, id_miembro int, id_libro int,
+fecha_prestamo date not null, fecha_devolucion date, foreign key (id_miembro) references miembro(id_miembro),
+foreign key (id_libro) references libro(id_libro));
+
+-- Inserción de datos en las tablas antes creadas - DML
+-- Insertamos 3 autores
+insert into autor(nombre, nacionalidad) values ("Gabriel García Márquez", "Colombiano"),
+("J.K. Rowling", "Británica"), ("Stephen King", "Estadounidense");
+
+-- Insertamos 6 libros (algunos disponibles y otros no)
+insert into libro(titulo, id_autor, anio_publicacion, genero, disponible) values ("Cien años de soledad", 1, 1967, "Realismo Mágico", true),
+("Harry Potter y el caliz de fuego", 2, 1997, "Fantasía", false),
+("El resplandor", 3, 1977, "Terror", true),
+("Eso", 3, 1986, "Terror", true),
+("Crónica de una muerte anunciada", 1, 1981, "Novela", false),
+("Misterio", 3, 1987, "Terror", true);
+
+-- Insertamos 3 miembros de la biblioteca
+insert into miembro(nombre, correo, telefono) values ("Edher Nava", "edher_nava@hotmail.com", "1234567890"),
+("Armando Rodriguez", "armando_ro@gmail.com", "0987654321"),
+("Marian Nava", "marian_n@gmail.com", "5551234567");
+
+-- Insertamos los préstamos
+-- El miembro 1 (Edher Nava) tendrá 6 préstamos
+insert into prestamo (id_miembro, id_libro, fecha_prestamo, fecha_devolucion) values (1, 1, "2026-01-10", "2026-01-24"), (1, 3, "2026-02-12", "2026-02-26"),
+(1, 4, "2026-03-05", "2026-03-19"), (1, 6, "2026-04-01", "2026-04-15"), (1, 1, "2026-05-10", "2026-05-24"),
+(1, 3, "2026-06-15", null), -- Préstamo vigente
+(2, 2, "2026-07-01", null), (2, 5, "2026-07-05", null); -- El miembro 2 (Armando Rodriguez) solo tiene 2 préstamos vigentes
+
+-- Consultas - Querys
+-- Obtener todos los libros disponibles en la biblioteca
+select titulo from libro where disponible = true;
+
+-- Consulta con Subconsulta: Obtener los miembros que han tomado más de 5 préstamos
+select nombre from miembro where id_miembro in(select id_miembro from prestamo group by id_miembro having count(id_prestamo) > 5);
+
+-- Consulta con JOIN: Obtener los títulos de los libros y los nombres de los autores
+select libro.titulo, autor.nombre as autor from libro inner join autor on libro.id_autor = autor.id_autor;
